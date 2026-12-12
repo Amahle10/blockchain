@@ -1,0 +1,22 @@
+# Environment variables & secrets (crucial for blockchain/API keys)
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+
+# Build outputs & logs
+dist/
+build/
+*.log
+
+# OS & Editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
