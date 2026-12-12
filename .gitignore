@@ -1,22 +1,31 @@
-# Environment variables & secrets (crucial for blockchain/API keys)
+# Node modules
+/node_modules
+
+# Compilation output
+/dist
+
+# pnpm deploy output
+/bundle
+
+# Hardhat Build Artifacts
+/artifacts
+
+# Hardhat compilation (v2) support directory
+/cache
+
+# Typechain output
+/types
+
+# Environment files
 .env
 .env.*
-*.pem
-*.key
+!.env.example
 
-# Dependencies
-node_modules/
-venv/
-__pycache__/
+# Hardhat coverage reports
+/coverage
 
-# Build outputs & logs
-dist/
-build/
-*.log
+# Gas snapshot files
+/.gas-snapshot
 
-# OS & Editor files
-.DS_Store
-.vscode/
-.idea/
-*.swp
-
+# Snapshot cheatcodes output
+/snapshots
