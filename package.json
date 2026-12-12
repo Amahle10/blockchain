@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/Amahle10/blockchain/issues"
   },
-  "homepage": "https://github.com/Amahle10/blockchain#readme"
+  "homepage": "https://github.com/Amahle10/blockchain#readme",
+  "devDependencies": {
+    "hardhat": "^3.25.0"
+  }
 }
