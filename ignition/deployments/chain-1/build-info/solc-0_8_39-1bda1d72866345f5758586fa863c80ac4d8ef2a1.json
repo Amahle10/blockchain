@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_39-1bda1d72866345f5758586fa863c80ac4d8ef2a1",
+  "solcVersion": "0.8.39",
+  "solcLongVersion": "0.8.39+commit.ce47f2c8",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.25.0"
+  },
+  "userSourceNameMap": {
+    "contracts/Helloworld.sol": "project/contracts/Helloworld.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "osaka",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/Helloworld.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.28;\n\ncontract HelloWorld {\n    string public message;\n\n    constructor(string memory _initialMessage) {\n        message = _initialMessage;\n    }\n\n    function updateMessage(string memory _newMessage) public {\n        message = _newMessage;\n    }\n}"
+      }
+    }
+  }
+}

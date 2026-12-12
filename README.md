@@ -55,3 +55,107 @@ After setting the variable, you can run the deployment with the Sepolia network:
 ```shell
 npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
 ```
+
+## Smart Contract Setup & Deployment Guide
+
+Follow these steps to create a HelloWorld project from scratch. If you already have this repository, run `npm ci` in the project root and see the [project documentation](DOCUMENTATION.md) for the existing configuration and deployment commands.
+
+### 1. Project Initialization
+
+Initialize a Hardhat 3 project and select the TypeScript template with Mocha and ethers.
+
+```sh
+mkdir blockchain && cd blockchain
+npm init -y
+npm install --save-dev hardhat
+npx hardhat --init
+```
+
+### 2. Smart Contract (`contracts/Helloworld.sol`)
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.28;
+
+contract HelloWorld {
+    string public message;
+
+    constructor(string memory _initialMessage) {
+        message = _initialMessage;
+    }
+
+    function updateMessage(string memory _newMessage) public {
+        message = _newMessage;
+    }
+}
+```
+
+### 3. Hardhat Configuration (`hardhat.config.ts`)
+
+This example uses Solidity 0.8.28 and loads Ethereum Sepolia credentials from Hardhat's encrypted keystore. The repository uses Solidity 0.8.39, which satisfies the contract's `^0.8.28` pragma.
+
+```ts
+import { configVariable, defineConfig } from "hardhat/config";
+import hardhatToolboxMochaEthersPlugin from "@nomicfoundation/hardhat-toolbox-mocha-ethers";
+
+export default defineConfig({
+  plugins: [hardhatToolboxMochaEthersPlugin],
+  solidity: {
+    version: "0.8.28",
+  },
+  networks: {
+    sepolia: {
+      type: "http",
+      chainType: "l1",
+      url: configVariable("SEPOLIA_RPC_URL"),
+      accounts: [configVariable("SEPOLIA_PRIVATE_KEY")],
+    },
+  },
+});
+```
+
+### 4. Store Network Secrets in Hardhat Keystore
+
+For Sepolia, enter your Alchemy Sepolia RPC URL and development wallet private key at the prompts. Hardhat stores them encrypted locally. Skip this step for local deployment.
+
+```sh
+./node_modules/.bin/hardhat keystore set SEPOLIA_RPC_URL
+./node_modules/.bin/hardhat keystore set SEPOLIA_PRIVATE_KEY
+```
+
+### 5. Compile Contracts
+
+Build the Solidity contracts to generate artifacts in `artifacts/` and compilation data in `cache/`.
+
+```sh
+./node_modules/.bin/hardhat build
+```
+
+### 6. Deployment Module (`ignition/modules/Helloworld.ts`)
+
+The TypeScript example below matches the JavaScript module in this workspace, `ignition/modules/HelloWorld.js`.
+
+```ts
+import { buildModule } from "@nomicfoundation/hardhat-ignition/modules";
+
+export default buildModule("HelloworldModule", (m) => {
+  const helloWorld = m.contract("HelloWorld", ["Hello, Sepolia!"]);
+  return { helloWorld };
+});
+```
+
+### 7. Deploy Smart Contract
+
+For the TypeScript project created above, deploy to a local simulated network with this command.
+
+```sh
+./node_modules/.bin/hardhat ignition deploy ignition/modules/Helloworld.ts
+```
+
+To deploy to Ethereum Sepolia, fund the development wallet with Sepolia ETH for gas and run the following command.
+
+```sh
+./node_modules/.bin/hardhat ignition deploy ignition/modules/Helloworld.ts --network sepolia
+```
+
+When running either command in this workspace, replace `ignition/modules/Helloworld.ts` with `ignition/modules/HelloWorld.js`.
